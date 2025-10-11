@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skymax Business Solutions - Your Premier Stationery & Printing Partner</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* WhatsApp Chat Button */
+    .whatsapp-chat {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .whatsapp-btn {
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      font-size: 1.8rem;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
+      50% { box-shadow: 0 4px 30px rgba(37, 211, 102, 0.8); }
+      100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
+    }
+
+    .whatsapp-tooltip {
+      background: white;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: #333;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      white-space: nowrap;
+      margin-right: 70px;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: all 0.3s ease;
+    }
+
+    .whatsapp-btn:hover + .whatsapp-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Special Offers Banner */
+    .offers-banner {
+      background: linear-gradient(90deg, #ff6b6b, #ee5a52, #ff6b6b);
+      background-size: 200% 200%;
+      animation: gradient 3s ease infinite;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .offers-text {
+      font-weight: bold;
+      font-size: 1.1rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+      z-index: 1;
+      position: relative;
+    }
+
+    /* Header Styles */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      width: 100%;
+      top: 50px;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, #0077cc, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      background: linear-gradient(135deg, #0077cc, #764ba2);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 119, 204, 0.3);
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-top: 130px;
+      padding: 80px 0;
+      text-align: center;
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 40px;
+      opacity: 0.9;
+      animation: fadeInUp 1s ease 0.3s both;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 15px 40px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      font-weight: 600;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      animation: fadeInUp 1s ease 0.6s both;
+    }
+
+    .cta-button:hover {
+      background: rgba(255, 255, 255, 0.9);
+      color: #0077cc;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Main Content */
+    main {
+      background: white;
+      margin: 0 20px;
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #0077cc, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #666;
+      margin-bottom: 60px;
+    }
+
+    /* About Section */
+    #about {
+      background: linear-gradient(135deg, #f8f9ff 0%, #e8f2ff 100%);
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 50px;
+      align-items: center;
+      margin-top: 50px;
+    }
+
+    .director-photo img {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0, 119, 204, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .director-info h3 {
+      font-size: 2rem;
+      color: #0077cc;
+      margin-bottom: 10px;
+    }
+
+    .director-info h4 {
+      font-size: 1.2rem;
+      color: #764ba2;
+      margin-bottom: 25px;
+      font-weight: 500;
+    }
+
+    .director-info p {
+      color: #666;
+      line-height: 1.7;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    /* Services Section */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .service-card {
+      background: linear-gradient(135deg, #f8f9ff 0%, #e8f2ff 100%);
+      padding: 40px 30px;
+      border-radius: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0, 119, 204, 0.1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 119, 204, 0.1);
+    }
+
+    .service-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #0077cc, #764ba2);
+      border-radius: 50%;
+      margin: 0 auto 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .service-card p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Gallery Styles */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 50px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: white;
+      padding: 20px;
+      transform: translateY(100%);
+      transition: all 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      transform: translateY(0);
+    }
+
+    /* Contact Section */
+    #contact {
+      background: linear-gradient(135deg, #f8f9ff 0%, #e8f2ff 100%);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 50px;
+    }
+
+    .contact-card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .contact-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #0077cc, #764ba2);
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .contact-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .contact-card p {
+      color: #0077cc;
+      font-weight: 600;
+      margin: 5px 0;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      margin-top: 50px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #e1e1e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #0077cc;
+      box-shadow: 0 0 0 3px rgba(0, 119, 204, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #0077cc, #764ba2);
+      color: white;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 119, 204, 0.3);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #333 0%, #555 100%);
+      color: white;
+      text-align: center;
+      padding: 40px 0;
+      margin-top: 0;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+      }
+
+      main {
+        margin: 0 10px;
+      }
+
+      .offers-text {
+        font-size: 0.9rem;
+        padding: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Special Offers Banner -->
+  <div class="offers-banner">
+    <div class="offers-text">
+      🎉 Special Offer: 20% OFF on Bulk Orders | Free T-Shirt Design Consultation | Limited Time Only! 🎉
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">Skymax Business Solutions</div>
+        <nav>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Your Premier Stationery & Printing Partner</h1>
+      <p>Quality Books, Professional Printing, Custom T-Shirts & Complete Office Solutions</p>
+      <a href="#about" class="cta-button">Learn About Us</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Skymax Business Solutions</h2>
+        <p class="section-subtitle">Leading the way in quality stationery and business solutions</p>
+        
+        <div class="about-content">
+          <div class="director-photo">
+            <img src="director.jpg" alt="Director of Skymax Business Solutions" />
+          </div>
+          
+          <div class="director-info">
+            <h3>Meet Our Director</h3>
+            <h4>Leading with Vision & Excellence</h4>
+            <p>
+              With years of experience in the stationery and business solutions industry, our director brings passion, dedication, and innovative thinking to Skymax Business Solutions. Under his leadership, we have grown to become Chipata's trusted partner for all stationery, printing, and business needs.
+            </p>
+            <p>
+              Our commitment to quality, customer service, and community development drives everything we do. We believe in providing not just products, but complete solutions that help businesses, students, and individuals achieve their goals.
+            </p>
+            <p>
+              <em>"At Skymax, we don't just sell stationery – we provide the tools for success."</em>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Our Premium Services</h2>
+        <p class="section-subtitle">Comprehensive business solutions tailored to your needs</p>
+        
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">📚</div>
+            <h3>Book Sales</h3>
+            <p>Wide selection of educational, professional, and recreational books. From textbooks to novels, we have everything you need for learning and entertainment.</p>
+          </div>
+          
+          <div class="service-card">
+            <div class="service-icon">✏️</div>
+            <h3>Premium Stationery</h3>
+            <p>High-quality pens, notebooks, office supplies, and writing materials. Everything you need to stay organized and productive in your daily tasks.</p>
+          </div>
+          
+          <div class="service-card">
+            <div class="service-icon">🖨️</div>
+            <h3>Printing & Typing</h3>
+            <p>Professional printing and typing services for documents, presentations, reports, and more. Quick turnaround times with exceptional quality.</p>
+          </div>
+          
+          <div class="service-card">
+            <div class="service-icon">👕</div>
+            <h3>Custom T-Shirt Branding</h3>
+            <p>Personalized t-shirt printing and branding services. Perfect for events, teams, businesses, or personal designs with vibrant, lasting prints.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <h2 class="section-title">Our Work Gallery</h2>
+        <p class="section-subtitle">See our quality products and satisfied customers</p>
+        
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Stationery Collection">
+            <div class="gallery-overlay">
+              <h4>Premium Stationery</h4>
+              <p>Quality pens, notebooks, and office supplies</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Books Collection">
+            <div class="gallery-overlay">
+              <h4>Educational Books</h4>
+              <p>Textbooks and reference materials</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1503602642458-232111445657?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Custom T-Shirts">
+            <div class="gallery-overlay">
+              <h4>Custom T-Shirt Designs</h4>
+              <p>Professional branding and printing</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Printing Services">
+            <div class="gallery-overlay">
+              <h4>Professional Printing</h4>
+              <p>Documents, flyers, and business materials</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Ready to serve you with excellence</p>
+        
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <h3>Call Us</h3>
+            <p>Main: 0971678294</p>
+            <p>Assistant: 0969980562</p>
+          </div>
+          
+          <div class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <h3>Email Us</h3>
+            <p>skymaxbusinesssolution@gmail.com</p>
+          </div>
+          
+          <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <h3>Visit Our Store</h3>
+            <p>Chipata, Opposite Chipata School for Continuing Education</p>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form">
+          <h3 style="text-align: center; margin-bottom: 30px; color: #0077cc;">Send Us a Message</h3>
+          <form id="contactForm">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+              <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="service">Service Interested In</label>
+              <select id="service" name="service">
+                <option value="">Select a service</option>
+                <option value="books">Book Sales</option>
+                <option value="stationery">Stationery Supplies</option>
+                <option value="printing">Printing & Typing</option>
+                <option value="tshirts">Custom T-Shirt Branding</option>
+                <option value="other">Other Services</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Your Message *</label>
+              <textarea id="message" name="message" placeholder="Tell us about your requirements..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send WhatsApp Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Skymax Business Solutions. All rights reserved.</p>
+      <p>Your trusted partner for all stationery and printing needs in Chipata</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Chat Buttons -->
+  <div class="whatsapp-chat">
+    <a href="https://wa.me/260971678294?text=Hello!%20I'm%20interested%20in%20your%20services%20at%20Skymax%20Business%20Solutions" class="whatsapp-btn" target="_blank">
+      💬
+    </a>
+    <div class="whatsapp-tooltip">Main Line</div>
+    
+    <a href="https://wa.me/260969980562?text=Hello!%20I%20need%20assistance%20with%20Skymax%20Business%20Solutions%20services" class="whatsapp-btn" target="_blank">
+      👨‍💼
+    </a>
+    <div class="whatsapp-tooltip">Assistant</div>
+  </div>
+
+  <script>
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Contact form submission
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(this);
+      const name = formData.get('name');
+      const phone = formData.get('phone');
+      const service = formData.get('service');
+      const message = formData.get('message');
+      
+      // Create WhatsApp message
+      const whatsappMessage = `Hello! I'm ${name} (${phone}). I'm interested in ${service || 'your services'}. Message: ${message}`;
+      const encodedMessage = encodeURIComponent(whatsappMessage);
+      
+      // Open WhatsApp with the message
+      window.open(`https://wa.me/260971678294?text=${encodedMessage}`, '_blank');
+      
+      // Reset form
+      this.reset();
+      alert('Your message has been prepared for WhatsApp. The chat window should open shortly!');
+    });
+
+    // Gallery click handler
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', function() {
+        const img = this.querySelector('img');
+        
+        // Create modal for larger view
+        const modal = document.createElement('div');
+        modal.style.cssText = `
+          position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+          background: rgba(0,0,0,0.9); display: flex; align-items: center; 
+          justify-content: center; z-index: 10000; cursor: pointer;
+        `;
+        
+        const modalImg = document.createElement('img');
+        modalImg.src = img.src;
+        modalImg.style.cssText = 'max-width: 90%; max-height: 90%; border-radius: 10px;';
+        
+        modal.appendChild(modalImg);
+        document.body.appendChild(modal);
+        
+        modal.addEventListener('click', () => {
+          document.body.removeChild(modal);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
