@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:skymax_app/models/service_category.dart';
 
+const List<ServiceCategory> serviceCategories = [
+  // ...your ServiceCategory objects...
+];
+
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
