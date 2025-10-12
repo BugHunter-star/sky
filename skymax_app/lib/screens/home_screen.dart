@@ -17,7 +17,8 @@ class HomeScreen extends StatelessWidget {
           return Card(
             margin: const EdgeInsets.all(8.0),
             child: ListTile(
-              leading: Text(category.icon, style: const TextStyle(fontSize: 24)),
+              leading:
+                  Text(category.icon, style: const TextStyle(fontSize: 24)),
               title: Text(category.name),
               subtitle: Text(category.description),
               onTap: () {
